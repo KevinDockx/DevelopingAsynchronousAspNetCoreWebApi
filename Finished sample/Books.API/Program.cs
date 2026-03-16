@@ -20,7 +20,9 @@ builder.Services.AddDbContext<BooksContext>(options =>
 
 builder.Services.AddScoped<IBooksRepository, BooksRepository>();
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+// register AutoMapper-related services
+builder.Services.AddAutoMapper(config => { },
+    AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();
 
